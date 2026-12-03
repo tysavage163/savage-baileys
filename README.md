@@ -1,11 +1,20 @@
 <div align="center">
+  <img src="https://files.catbox.moe/7to9pv.jpg" alt="Savage Baileys Logo" width="250" />
   <h1>Savage Baileys</h1>
   <p>A WebSocket-based JavaScript library for interacting with the WhatsApp Web API</p>
+  <p>Created and maintained by <strong>Spencer (Savage Tech)</strong></p>
 
   [![npm version](https://img.shields.io/npm/v/savage-baileys.svg)](https://www.npmjs.com/package/savage-baileys)
   [![npm downloads](https://img.shields.io/npm/dm/savage-baileys.svg)](https://www.npmjs.com/package/savage-baileys)
   [![License](https://img.shields.io/npm/l/savage-baileys.svg)](https://github.com/tysavage163/savage-baileys/blob/main/LICENSE)
 </div>
+
+---
+
+## Author & Credits
+
+Created with 💻 and ☕ by **Spencer (Savage Tech)**.
+Check out the repository at [github.com/tysavage163/savage-baileys](https://github.com/tysavage163/savage-baileys).
 
 ---
 
@@ -48,37 +57,3 @@ using the public API this library exposes:
 ```javascript
 await sock.groupAcceptInvite(inviteCode)
 await sock.newsletterFollow(channelJid)
-
----
-
-## View-once
-
-```javascript
-const { downloadViewOnceMessage, extractViewOnceMedia, isViewOnceMessage } = require('savage-baileys')
-
-// send view-once (V2 is required for view-once text)
-await sock.sendMessage(jid, { text: 'hi', viewOnceV2: true })
-await sock.sendMessage(jid, { image: { url: './pic.jpg' }, viewOnceV2: true })
-// voice-note capable variant
-await sock.sendMessage(jid, { audio: { url: './a.ogg' }, ptt: true, viewOnceV2Extension: true })
-
-// receive + download
-sock.ev.on('messages.upsert', async ({ messages }) => {
-  for (const m of messages) {
-    if (extractViewOnceMedia(m.message)?.isViewOnce) {
-      const buf = await downloadViewOnceMessage(m, 'buffer', {}, {
-        logger: sock.logger,
-        reuploadRequest: sock.updateMediaMessage
-      })
-    }
-  }
-})
-```
-
-Notes:
-- A view-once sent from a phone can first arrive as an empty stub (`key.isViewOnce === true`).
-  The library asks your phone and the sender to resend it, and the real message follows
-  through `messages.upsert` / `messages.update`.
-- Don't open the view-once on your phone first, or it may no longer be served.
-- If view-onces only ever arrive as empty stubs, link with an Android browser identity
-  (`browser: Browsers.android('Chrome')`) instead of Mac/Chrome.
