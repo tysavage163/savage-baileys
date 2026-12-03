@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://files.catbox.moe/7to9pv.jpg" alt="Savage Baileys Logo" width="250" />
+  <img src="https://files.catbox.moe/si5ztc.jpg" alt="Savage Baileys Logo" width="250" />
   <h1>Savage Baileys</h1>
   <p>A WebSocket-based JavaScript library for interacting with the WhatsApp Web API</p>
   <p>Created and maintained by <strong>Spencer (Savage Tech)</strong></p>
