@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://files.catbox.moe/si5ztc.jpg" alt="Savage Baileys Logo" width="250" />
+  <img src="https://raw.githubusercontent.com/tysavage163/savage-baileys/main/assets/logo.jpg" alt="Savage Baileys Logo" width="250" />
   <h1>Savage Baileys</h1>
   <p>A WebSocket-based JavaScript library for interacting with the WhatsApp Web API</p>
   <p>Created and maintained by <strong>Spencer (Savage Tech)</strong></p>
@@ -33,6 +33,7 @@ Do not spam people with this. We discourage any stalkerware, bulk or automated m
 - Full WhatsApp Web API support
 - Multi-device support with QR code and pairing code authentication
 - LID (Link ID) addressing for personal chats and groups
+- Phone-number lookup on LID chats: message keys carry `remoteJidAlt` (DMs) and `participantAlt` (groups) with the sender's real number when known
 - Group status / story sending
 - View-once: send view-once text/media (V1, V2, V2Extension), detect and unwrap incoming view-once, recover blank view-once stubs, and download the media
 - Session management and restoration
