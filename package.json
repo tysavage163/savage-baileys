@@ -1,10 +1,15 @@
 {
   "name": "savage-baileys",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "description": "Savage Baileys — WhatsApp Web API WebSocket library with full view-once support. No telemetry, no auto-follow, no automatic remote calls.",
   "icon": "https://raw.githubusercontent.com/tysavage163/savage-baileys/main/assets/logo.jpg",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
+  "files": [
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
   "homepage": "https://github.com/tysavage163/savage-baileys#readme",
   "author": "Spencer <Savage Tech>",
   "license": "MIT",
@@ -19,6 +24,9 @@
     "savage-tech",
     "view-once"
   ],
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@cacheable/node-cache": "^1.4.0",
     "@hapi/boom": "^9.1.3",
@@ -34,7 +42,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tysavage163/savage-baileys.git"
+    "url": "git+https://github.com/tysavage163/savage-baileys.git"
   },
   "bugs": {
     "url": "https://github.com/tysavage163/savage-baileys/issues"
