@@ -1,7 +1,8 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { generateWAMessageContent } = require('../lib/Utils/messages');
+const messages = require('../lib/Utils/messages');
+const { generateWAMessageContent } = messages;
 const { proto } = require('../WAProto');
 const { getBizBinaryNode } = require('../lib/WABinary');
 
@@ -40,13 +41,18 @@ test('builds CTA button payloads without changing ordinary message paths', async
 });
 
 test('builds carousel card protobufs and business relay metadata', async () => {
+    const originalPrepare = messages.prepareWAMessageMedia;
+    messages.prepareWAMessageMedia = async content => content.image
+        ? { imageMessage: { mimetype: 'image/jpeg', url: 'https://media.example/image.jpg' } }
+        : { videoMessage: { mimetype: 'video/mp4', url: 'https://media.example/video.mp4' } };
+    try {
     const message = await generateWAMessageContent({
         interactive: {
             body: 'Browse',
             carousel: {
                 cards: [
-                    { header: { imageMessage: {} }, body: 'One', buttons: [{ type: 'quick_reply', text: 'Select', id: 'one' }] },
-                    { header: { videoMessage: {} }, body: 'Two', buttons: [{ type: 'quick_reply', text: 'Select', id: 'two' }] }
+                    { header: { image: Buffer.from('image') }, body: 'One', buttons: [{ type: 'quick_reply', text: 'Select', id: 'one' }] },
+                    { header: { video: Buffer.from('video') }, body: 'Two', buttons: [{ type: 'quick_reply', text: 'Select', id: 'two' }] }
                 ]
             }
         }
@@ -58,4 +64,7 @@ test('builds carousel card protobufs and business relay metadata', async () => {
     assert.equal(biz.tag, 'biz');
     assert.equal(biz.content[0].tag, 'interactive');
     assert.equal(biz.content[0].content[0].attrs.name, 'mixed');
+    } finally {
+        messages.prepareWAMessageMedia = originalPrepare;
+    }
 });
