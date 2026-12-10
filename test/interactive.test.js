@@ -47,16 +47,16 @@ test('builds carousel card protobufs and business relay metadata', async () => {
         : { videoMessage: { mimetype: 'video/mp4', url: 'https://media.example/video.mp4' } };
     try {
         const message = await generateWAMessageContent({
-        interactive: {
-            body: 'Browse',
-            carousel: {
-                cards: [
-                    { header: { image: Buffer.from('image') }, body: 'One', buttons: [{ type: 'quick_reply', text: 'Select', id: 'one' }] },
-                    { header: { video: Buffer.from('video') }, body: 'Two', buttons: [{ type: 'quick_reply', text: 'Select', id: 'two' }] }
-                ]
+            interactive: {
+                body: 'Browse',
+                carousel: {
+                    cards: [
+                        { header: { image: Buffer.from('image') }, body: 'One', buttons: [{ type: 'quick_reply', text: 'Select', id: 'one' }] },
+                        { header: { video: Buffer.from('video') }, body: 'Two', buttons: [{ type: 'quick_reply', text: 'Select', id: 'two' }] }
+                    ]
+                }
             }
-        }
-    }, {});
+        }, {});
         assert.equal(message.interactiveMessage.carouselMessage.cards.length, 2);
         const decoded = proto.Message.decode(proto.Message.encode(message).finish());
         assert.equal(decoded.interactiveMessage.carouselMessage.cards[1].body.text, 'Two');
