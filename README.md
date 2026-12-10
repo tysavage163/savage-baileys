@@ -26,6 +26,56 @@ Do not spam people with this. We discourage any stalkerware, bulk or automated m
 
 ---
 
+
+## Native-flow buttons and carousel messages
+
+Savage Baileys 2.0.3 supports the native interactive payload used by Savage Btns.
+It builds the WhatsApp protobuf message, prepares image/video headers, and adds
+the business relay metadata required for native-flow messages.
+
+\`\`\`javascript
+await sock.sendMessage(jid, {
+  interactive: {
+    body: 'Choose an option',
+    footer: 'Savage Tech',
+    nativeFlow: {
+      buttons: [
+        { type: 'quick_reply', text: 'Open menu', id: 'menu' },
+        { type: 'cta_url', text: 'Website', url: 'https://example.com' }
+      ]
+    }
+  }
+})
+\`\`\`
+
+Carousel cards use their own image/video header and buttons:
+
+\`\`\`javascript
+await sock.sendMessage(jid, {
+  interactive: {
+    body: 'Explore',
+    carousel: {
+      cards: [
+        {
+          header: { image: { url: './media/one.jpg' } },
+          body: 'First card',
+          buttons: [{ type: 'quick_reply', text: 'Choose', id: 'one' }]
+        },
+        {
+          header: { video: { url: './media/two.mp4' } },
+          body: 'Second card',
+          buttons: [{ type: 'quick_reply', text: 'Choose', id: 'two' }]
+        }
+      ]
+    }
+  }
+})
+\`\`\`
+
+These are WhatsApp Web native interactive messages, not Meta-hosted WhatsApp
+Flows. WhatsApp client rendering can vary by app version and account; verify on
+the recipient devices before production use.
+
 ## What this package does — and does not do
 
 **Does:**
