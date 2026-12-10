@@ -46,7 +46,7 @@ test('builds carousel card protobufs and business relay metadata', async () => {
         ? { imageMessage: { mimetype: 'image/jpeg', url: 'https://media.example/image.jpg' } }
         : { videoMessage: { mimetype: 'video/mp4', url: 'https://media.example/video.mp4' } };
     try {
-    const message = await generateWAMessageContent({
+        const message = await generateWAMessageContent({
         interactive: {
             body: 'Browse',
             carousel: {
@@ -57,13 +57,13 @@ test('builds carousel card protobufs and business relay metadata', async () => {
             }
         }
     }, {});
-    assert.equal(message.interactiveMessage.carouselMessage.cards.length, 2);
-    const decoded = proto.Message.decode(proto.Message.encode(message).finish());
-    assert.equal(decoded.interactiveMessage.carouselMessage.cards[1].body.text, 'Two');
-    const biz = getBizBinaryNode(message);
-    assert.equal(biz.tag, 'biz');
-    assert.equal(biz.content[0].tag, 'interactive');
-    assert.equal(biz.content[0].content[0].attrs.name, 'mixed');
+        assert.equal(message.interactiveMessage.carouselMessage.cards.length, 2);
+        const decoded = proto.Message.decode(proto.Message.encode(message).finish());
+        assert.equal(decoded.interactiveMessage.carouselMessage.cards[1].body.text, 'Two');
+        const biz = getBizBinaryNode(message);
+        assert.equal(biz.tag, 'biz');
+        assert.equal(biz.content[0].tag, 'interactive');
+        assert.equal(biz.content[0].content[0].attrs.name, 'mixed');
     } finally {
         messages.prepareWAMessageMedia = originalPrepare;
     }
