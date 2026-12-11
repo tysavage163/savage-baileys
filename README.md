@@ -58,11 +58,13 @@ using the public API this library exposes:
 ```javascript
 await sock.groupAcceptInvite(inviteCode)
 await sock.newsletterFollow(channelJid)
+```
 
+---
 
-## Native-flow and carousel messages (2.0.4)
+## Native-flow and carousel messages (2.0.8)
 
-Savage Baileys 2.0.4 adds native-flow interactive messages and carousel cards on top of the 2.0.3 message/media implementation. The audio metadata dependency and media parsing implementation remain on the 2.0.3 baseline.
+Savage Baileys 2.0.8 adds native-flow interactive messages and carousel cards on top of the 2.0.3 message/media implementation. The audio metadata dependency and media parsing implementation remain on the 2.0.3 baseline.
 
 ### Native-flow quick reply
 
