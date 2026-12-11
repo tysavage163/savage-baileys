@@ -29,7 +29,7 @@ Do not spam people with this. We discourage any stalkerware, bulk or automated m
 
 ## Native-flow buttons and carousel messages
 
-Savage Baileys 2.0.3 supports the native interactive payload used by Savage Btns.
+Savage Baileys 2.0.8 supports the native interactive payload used by Savage Btns.
 It builds the WhatsApp protobuf message, prepares image/video headers, and adds
 the business relay metadata required for native-flow messages.
 
@@ -74,7 +74,7 @@ await sock.sendMessage(jid, {
 
 These are WhatsApp Web native interactive messages, not Meta-hosted WhatsApp
 Flows. WhatsApp client rendering can vary by app version and account; verify on
-the recipient devices before production use.
+the recipient devices before production use. Audio metadata parsing remains on the 2.0.3-compatible implementation and `music-metadata` 7.x dependency.
 
 ## What this package does — and does not do
 
