@@ -64,7 +64,7 @@ await sock.newsletterFollow(channelJid)
 
 ## Native-flow and carousel messages (2.0.8)
 
-Savage Baileys 2.0.8 adds native-flow interactive messages and carousel cards on top of the 2.0.3 message/media implementation. The audio metadata dependency and media parsing implementation remain on the 2.0.3 baseline.
+Savage Baileys 2.0.8 adds native-flow interactive messages and carousel cards. It also updates audio metadata parsing to use `music-metadata` v11 through dynamic import, while preserving support for Buffer, file path, and stream inputs.
 
 ### Native-flow quick reply
 
