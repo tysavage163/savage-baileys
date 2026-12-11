@@ -69,7 +69,8 @@ test('builds carousel card protobufs and business relay metadata', async () => {
     }
 });
 
-\ntest('validates malformed interactive payloads with HTTP 400 errors', async () => {
+
+test('validates malformed interactive payloads with HTTP 400 errors', async () => {
     const invalid = [
         { interactive: null },
         { interactive: { nativeFlow: null } },
