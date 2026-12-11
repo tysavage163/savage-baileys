@@ -58,3 +58,51 @@ using the public API this library exposes:
 ```javascript
 await sock.groupAcceptInvite(inviteCode)
 await sock.newsletterFollow(channelJid)
+
+
+## Native-flow and carousel messages (2.0.4)
+
+Savage Baileys 2.0.4 adds native-flow interactive messages and carousel cards on top of the 2.0.3 message/media implementation. The audio metadata dependency and media parsing implementation remain on the 2.0.3 baseline.
+
+### Native-flow quick reply
+
+```js
+await sock.sendMessage(jid, {
+  interactive: {
+    body: 'Choose an action',
+    footer: 'Savage Tech',
+    nativeFlow: {
+      buttons: [
+        { type: 'quick_reply', text: 'Ping', id: 'ping' },
+        { type: 'quick_reply', text: 'Menu', id: 'menu' }
+      ]
+    }
+  }
+});
+```
+
+### Carousel
+
+```js
+await sock.sendMessage(jid, {
+  interactive: {
+    body: 'Featured items',
+    carousel: {
+      cards: [
+        {
+          header: { image: imageBuffer },
+          body: 'First item',
+          buttons: [{ type: 'quick_reply', text: 'Select', id: 'item_1' }]
+        },
+        {
+          header: { image: anotherImageBuffer },
+          body: 'Second item',
+          buttons: [{ type: 'quick_reply', text: 'Select', id: 'item_2' }]
+        }
+      ]
+    }
+  }
+});
+```
+
+Supported native-flow button types: `quick_reply`, `cta_url`, `cta_call`, `cta_copy`, `single_select`, and `send_location`. Carousel cards require an image or video header and between 2 and 10 cards are accepted by the builder. WhatsApp client compatibility and rendering remain controlled by WhatsApp and may vary by device/version; unit tests do not guarantee recipient-side rendering.
