@@ -108,3 +108,34 @@ await sock.sendMessage(jid, {
 ```
 
 Supported native-flow button types: `quick_reply`, `cta_url`, `cta_call`, `cta_copy`, `single_select`, and `send_location`. Carousel cards require an image or video header and between 2 and 10 cards are accepted by the builder. WhatsApp client compatibility and rendering remain controlled by WhatsApp and may vary by device/version; unit tests do not guarantee recipient-side rendering.
+
+---
+
+## WhatsApp call links
+
+The socket exposes `createCallLink(type, event?, timeoutMs?)` to request a real WhatsApp call link. It returns the token returned by WhatsApp; combine it with the exported media-specific prefix:
+
+```js
+const {
+  CALL_AUDIO_PREFIX,
+  CALL_VIDEO_PREFIX
+} = require('savage-baileys');
+
+const audioToken = await sock.createCallLink('audio');
+if (!audioToken) throw new Error('WhatsApp did not return an audio call-link token');
+const audioUrl = CALL_AUDIO_PREFIX + audioToken;
+
+const videoToken = await sock.createCallLink('video');
+if (!videoToken) throw new Error('WhatsApp did not return a video call-link token');
+const videoUrl = CALL_VIDEO_PREFIX + videoToken;
+```
+
+To schedule a call, pass `{ startTime }` where `startTime` is a Unix timestamp in seconds:
+
+```js
+const token = await sock.createCallLink('audio', {
+  startTime: Math.floor(Date.now() / 1000) + 3600
+});
+```
+
+This API creates a shareable call link only. It does not join, answer, or manage the call. Link creation is performed by WhatsApp through the authenticated socket, and a missing token should be treated as a failed request.
