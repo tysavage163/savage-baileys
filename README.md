@@ -62,6 +62,41 @@ await sock.newsletterFollow(channelJid)
 
 ---
 
+
+## Cross-device copy-button compatibility
+
+Savage Baileys includes the per-recipient copy-code compatibility work from
+[WhiskeySockets/Baileys PR #3254](https://github.com/WhiskeySockets/Baileys/pull/3254).
+
+For one-to-one messages containing a text-only `cta_copy` button, Savage Baileys
+adapts the encrypted payload for each recipient device:
+
+- Primary phones receive WhatsApp's native `limited_time_offer` copy card.
+- Linked devices receive a compatible native `cta_copy` button.
+- Messages with media headers use the wrapped interactive format where required.
+- Group messages retain the existing shared group format.
+
+Existing callers can keep sending `cta_copy` buttons through `sendMessage()`;
+no special wrapper is required. An offer card can also be created directly:
+
+```js
+await sock.sendMessage(jid, {
+  interactive: {
+    body: 'Your code is ready.',
+    nativeFlow: {
+      buttons: [],
+      limitedTimeOffer: {
+        text: 'Copy your code',
+        copyCode: 'SAVAGE123'
+      }
+    }
+  }
+});
+```
+
+WhatsApp client behavior can still vary by platform and version. Test important
+flows on the recipient clients you support.
+
 ## Native-flow and carousel messages (2.0.8)
 
 Savage Baileys 2.0.8 adds native-flow interactive messages and carousel cards. It also updates audio metadata parsing to use `music-metadata` v11 through dynamic import, while preserving support for Buffer, file path, and stream inputs.
