@@ -90,3 +90,81 @@ test('uses the send-location metadata only when all buttons are send_location', 
     const location = { interactiveMessage: { nativeFlowMessage: { buttons: [{ name: 'send_location' }] } } };
     assert.equal(getBizBinaryNode(location).content[0].content[0].attrs.name, 'send_location');
 });
+
+test('adapts text-only copy buttons per recipient device like WhiskeySockets #3254', () => {
+    const original = {
+        interactiveMessage: {
+            body: { text: 'Your pairing code is 12345678' },
+            nativeFlowMessage: {
+                buttons: [{
+                    name: 'cta_copy',
+                    buttonParamsJson: JSON.stringify({ display_text: 'Copy code', copy_code: '12345678' })
+                }],
+                messageVersion: 1
+            }
+        }
+    };
+    const phoneJid = '254700000000@s.whatsapp.net';
+    const linkedJid = '254700000000:50@s.whatsapp.net';
+
+    const phoneMessage = messages.patchInteractiveMessageForDevice(original, phoneJid);
+    const offer = JSON.parse(phoneMessage.interactiveMessage.nativeFlowMessage.messageParamsJson);
+    assert.deepEqual(offer, {
+        limited_time_offer: { text: 'Copy code', url: '', copy_code: '12345678' }
+    });
+    assert.deepEqual(phoneMessage.interactiveMessage.nativeFlowMessage.buttons, []);
+
+    const linkedMessage = messages.patchInteractiveMessageForDevice(phoneMessage, linkedJid);
+    assert.equal(linkedMessage.interactiveMessage.nativeFlowMessage.messageParamsJson, undefined);
+    assert.deepEqual(JSON.parse(linkedMessage.interactiveMessage.nativeFlowMessage.buttons[0].buttonParamsJson), {
+        display_text: 'Copy code: 12345678',
+        copy_code: '12345678'
+    });
+
+    // Patching is immutable: the stored/original message remains unchanged.
+    assert.equal(original.interactiveMessage.nativeFlowMessage.buttons.length, 1);
+    assert.equal(original.interactiveMessage.nativeFlowMessage.messageParamsJson, undefined);
+});
+
+test('wraps copy-button messages with media headers for primary phones', () => {
+    const message = {
+        interactiveMessage: {
+            header: { imageMessage: { url: 'https://media.example/image.jpg' } },
+            body: { text: 'Copy this code' },
+            nativeFlowMessage: {
+                buttons: [{
+                    name: 'cta_copy',
+                    buttonParamsJson: JSON.stringify({ display_text: 'Copy', copy_code: 'MEDIA123' })
+                }],
+                messageVersion: 1
+            }
+        }
+    };
+    const patched = messages.patchInteractiveMessageForDevice(message, '254700000000@s.whatsapp.net');
+    assert.ok(patched.documentWithCaptionMessage.message.interactiveMessage.header.imageMessage);
+    assert.equal(patched.interactiveMessage, undefined);
+});
+
+test('serializes explicit limitedTimeOffer options into native-flow message parameters', async () => {
+    const message = await messages.generateWAMessageContent({
+        interactive: {
+            body: 'Your code is READY10',
+            nativeFlow: {
+                buttons: [],
+                limitedTimeOffer: {
+                    text: 'Special offer',
+                    copyCode: 'READY10',
+                    expirationTime: 1800000000000
+                }
+            }
+        }
+    }, {});
+    assert.deepEqual(JSON.parse(message.interactiveMessage.nativeFlowMessage.messageParamsJson), {
+        limited_time_offer: {
+            text: 'Special offer',
+            url: '',
+            copy_code: 'READY10',
+            expiration_time: 1800000000000
+        }
+    });
+});
