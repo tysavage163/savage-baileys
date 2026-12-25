@@ -45,7 +45,8 @@
     "lib",
     "WAProto",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "assets"
   ],
   "scripts": {
     "test": "node --test"
