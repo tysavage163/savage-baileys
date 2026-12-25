@@ -1,6 +1,6 @@
 {
   "name": "savage-baileys",
-  "version": "2.0.13",
+  "version": "2.1.0",
   "description": "A JavaScript WebSocket library for WhatsApp Web with multi-device messaging, group tools, LID addressing, and media support.",
   "icon": "https://raw.githubusercontent.com/tysavage163/savage-baileys/main/assets/logo.jpg",
   "main": "lib/index.js",
