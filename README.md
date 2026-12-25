@@ -1,8 +1,7 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/tysavage163/savage-baileys/main/assets/logo.jpg" alt="Savage Baileys Logo" width="250" />
   <h1>Savage Baileys</h1>
-  <p>A WebSocket-based JavaScript library for interacting with the WhatsApp Web API</p>
-  <p>Created and maintained by <strong>Spencer (Savage Tech)</strong></p>
+  <p>A JavaScript WebSocket library for building WhatsApp Web clients and integrations.</p>
 
   [![npm version](https://img.shields.io/npm/v/savage-baileys.svg)](https://www.npmjs.com/package/savage-baileys)
   [![npm downloads](https://img.shields.io/npm/dm/savage-baileys.svg)](https://www.npmjs.com/package/savage-baileys)
@@ -11,10 +10,9 @@
 
 ---
 
-## Author & Credits
+## Maintainer
 
-Created with 💻 and ☕ by **Spencer (Savage Tech)**.
-Check out the repository at [github.com/tysavage163/savage-baileys](https://github.com/tysavage163/savage-baileys).
+Maintained by **Spencer** under **Savage Tech**. Third-party libraries retain their original copyright and license notices.
 
 ---
 
