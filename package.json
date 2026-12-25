@@ -1,11 +1,11 @@
 {
   "name": "savage-baileys",
   "version": "2.0.13",
-  "description": "Savage Baileys — WhatsApp Web API WebSocket library with full view-once support. No telemetry, no auto-follow, no automatic remote calls.",
+  "description": "A JavaScript WebSocket library for WhatsApp Web with multi-device messaging, group tools, LID addressing, and media support.",
   "icon": "https://raw.githubusercontent.com/tysavage163/savage-baileys/main/assets/logo.jpg",
   "main": "lib/index.js",
   "homepage": "https://github.com/tysavage163/savage-baileys#readme",
-  "author": "Spencer <Savage Tech>",
+  "author": "Spencer",
   "license": "MIT",
   "keywords": [
     "whatsapp",
