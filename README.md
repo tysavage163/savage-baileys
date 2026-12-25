@@ -3,6 +3,9 @@
   <h1>Savage Baileys</h1>
   <p>A JavaScript WebSocket library for building WhatsApp Web clients and integrations.</p>
 
+  <a href="https://github.com/tysavage163/savage-baileys"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=16&duration=2800&pause=900&color=67E8F9&center=true&vCenter=true&repeat=true&width=680&lines=Multi-device+WhatsApp+Web+connectivity;LID-aware+messaging+and+chat+tools;Media%2C+groups%2C+and+interactive+messages;A+JavaScript+library+by+Savage+Tech" alt="Multi-device WhatsApp Web connectivity · LID-aware messaging and chat tools · Media, groups, and interactive messages · A JavaScript library by Savage Tech" /></a>
+
+
   [![npm version](https://img.shields.io/npm/v/savage-baileys.svg)](https://www.npmjs.com/package/savage-baileys)
   [![npm downloads](https://img.shields.io/npm/dm/savage-baileys.svg)](https://www.npmjs.com/package/savage-baileys)
   [![License](https://img.shields.io/npm/l/savage-baileys.svg)](https://github.com/tysavage163/savage-baileys/blob/main/LICENSE)
